@@ -1,0 +1,86 @@
+{
+  "etag": "\"7a028371-0000-0200-0000-6b0ffa570000\"",
+  "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/lab-rg/providers/Microsoft.Insights/dataCollectionRules/dcr-syslog-lab",
+  "location": "eastus2",
+  "name": "dcr-syslog-lab",
+  "properties": {
+    "dataFlows": [
+      {
+        "destinations": [
+          "la-195797781"
+        ],
+        "streams": [
+          "Microsoft-Syslog"
+        ]
+      }
+    ],
+    "dataSources": {
+      "syslog": [
+        {
+          "facilityNames": [
+            "alert",
+            "audit",
+            "auth",
+            "authpriv",
+            "clock",
+            "cron",
+            "daemon",
+            "ftp",
+            "kern",
+            "local0",
+            "local1",
+            "local2",
+            "local3",
+            "local4",
+            "local5",
+            "local6",
+            "local7",
+            "lpr",
+            "mail",
+            "news",
+            "nopri",
+            "ntp",
+            "syslog",
+            "user",
+            "uucp"
+          ],
+          "logLevels": [
+            "Debug",
+            "Info",
+            "Notice",
+            "Warning",
+            "Error",
+            "Critical",
+            "Alert",
+            "Emergency"
+          ],
+          "name": "sysLogsDataSource-1688419672",
+          "streams": [
+            "Microsoft-Syslog"
+          ]
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "la-195797781",
+          "workspaceId": "f221b70e-2cd7-4ced-81db-fa7843d7f5b2",
+          "workspaceResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/lab-rg/providers/Microsoft.OperationalInsights/workspaces/lab-law"
+        }
+      ]
+    },
+    "immutableId": "dcr-8ddbc97fa9e24b89ac93fad16039f9d5",
+    "provisioningState": "Succeeded"
+  },
+  "systemData": {
+    "createdAt": "2026-12-02T11:00:37.4107956Z",
+    "createdBy": "benhuffaker@tutanota.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T11:00:37.4107956Z",
+    "lastModifiedBy": "benhuffaker@tutanota.com",
+    "lastModifiedByType": "User"
+  },
+  "tags": {},
+  "type": "Microsoft.Insights/dataCollectionRules"
+}

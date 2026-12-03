@@ -1,0 +1,31 @@
+{
+  "etag": "\"9502e100-0000-0200-0000-6b1128af0000\"",
+  "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/lab-rg/providers/Microsoft.Insights/dataCollectionEndpoints/dce-lab",
+  "location": "eastus2",
+  "name": "dce-lab",
+  "properties": {
+    "configurationAccess": {
+      "endpoint": "https://<DCE_HOSTNAME>"
+    },
+    "immutableId": "dce-988d692acac14a6ead50cde566fa11e6",
+    "logsIngestion": {
+      "endpoint": "https://<DCE_HOSTNAME>"
+    },
+    "metricsIngestion": {
+      "endpoint": "https://<DCE_HOSTNAME>"
+    },
+    "networkAcls": {
+      "publicNetworkAccess": "Enabled"
+    },
+    "provisioningState": "Succeeded"
+  },
+  "systemData": {
+    "createdAt": "2026-12-03T08:30:38.4846012Z",
+    "createdBy": "benhuffaker@tutanota.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-03T08:30:38.4846012Z",
+    "lastModifiedBy": "benhuffaker@tutanota.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/dataCollectionEndpoints"
+}

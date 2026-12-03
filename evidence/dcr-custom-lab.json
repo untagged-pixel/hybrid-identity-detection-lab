@@ -1,0 +1,94 @@
+{
+  "etag": "\"95023016-0000-0200-0000-6b1129fc0000\"",
+  "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/lab-rg/providers/Microsoft.Insights/dataCollectionRules/dcr-custom-lab",
+  "location": "eastus2",
+  "name": "dcr-custom-lab",
+  "properties": {
+    "dataCollectionEndpointId": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/lab-rg/providers/Microsoft.Insights/dataCollectionEndpoints/dce-lab",
+    "dataFlows": [
+      {
+        "destinations": [
+          "f221b70e2cd74ced81dbfa7843d7f5b2"
+        ],
+        "outputStream": "Custom-ubuntulabforsc_CL",
+        "streams": [
+          "Custom-ubuntulabforsc_CL"
+        ],
+        "transformKql": "source"
+      },
+      {
+        "destinations": [
+          "f221b70e2cd74ced81dbfa7843d7f5b2"
+        ],
+        "outputStream": "Custom-labcustom_CL",
+        "streams": [
+          "Custom-labcustom_CL"
+        ],
+        "transformKql": "source"
+      }
+    ],
+    "dataSources": {},
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "f221b70e2cd74ced81dbfa7843d7f5b2",
+          "workspaceId": "f221b70e-2cd7-4ced-81db-fa7843d7f5b2",
+          "workspaceResourceId": "/subscriptions/<SUBSCRIPTION_ID>/resourcegroups/lab-rg/providers/microsoft.operationalinsights/workspaces/lab-law"
+        }
+      ]
+    },
+    "immutableId": "dcr-7d18409a7bb54822bcd352dcba6807d9",
+    "provisioningState": "Succeeded",
+    "streamDeclarations": {
+      "Custom-labcustom_CL": {
+        "columns": [
+          {
+            "name": "TimeGenerated",
+            "type": "datetime"
+          },
+          {
+            "name": "Source",
+            "type": "string"
+          },
+          {
+            "name": "Message",
+            "type": "string"
+          },
+          {
+            "name": "Severity",
+            "type": "string"
+          }
+        ]
+      },
+      "Custom-ubuntulabforsc_CL": {
+        "columns": [
+          {
+            "name": "TimeGenerated",
+            "type": "datetime"
+          },
+          {
+            "name": "Source",
+            "type": "string"
+          },
+          {
+            "name": "Message",
+            "type": "string"
+          },
+          {
+            "name": "Severity",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  "systemData": {
+    "createdAt": "2026-12-03T08:33:35.3460181Z",
+    "createdBy": "benhuffaker@tutanota.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-03T08:36:10.805671Z",
+    "lastModifiedBy": "benhuffaker@tutanota.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/dataCollectionRules"
+}

@@ -1,0 +1,61 @@
+# Build notes
+
+Chronological, symptom -> cause -> fix. Written as it happened.
+
+## 1. Guest filesystem writes failing
+
+**Symptom:** wget reported saving ~46 KB, then ls said no such file. curl wrote 0 bytes. sudo wget to /tmp returned Permission denied as root, while df -h showed 5.9 GB free.
+
+**Cause:** 25 GB virtual disk with a 12 GB LV. Not host exhaustion - the host had 866 GB free.
+
+**Fix:** destroyed the VM, rebuilt with a 40 GB disk. Same commands succeeded immediately.
+
+**Lesson:** disk too small presents as permission and I/O errors, not as an obvious "full" message.
+
+## 2. Arc onboarding failed with AADSTS700016
+
+**Symptom:** azcmagent connect returned "Application with identifier ... was not found in the directory".
+
+**Cause:** the --service-principal-id was given the Secret ID from the Certificates & secrets page, not the Application (client) ID.
+
+**Fix:** copied the Application (client) ID from Overview.
+
+**Lesson:** both are GUIDs on the same page. Overview, top field.
+
+## 3. Policy remediation task greyed out
+
+**Symptom:** Create remediation task disabled on a DeployIfNotExists assignment.
+
+**Cause:** no managed identity on the assignment. DeployIfNotExists remediation requires one.
+
+**Fix:** Edit assignment -> Managed Identity -> System assigned -> Save, with Log Analytics Contributor and Monitoring Metrics Contributor scoped to the workspace and subscription.
+
+## 4. Remediation task failed
+
+**Symptom:** "Create or Update Microsoft Policy remediations" failed.
+
+**Cause:** Microsoft.PolicyInsights resource provider was not registered on the subscription.
+
+**Fix:** registered it, then set the subscription diagnostic setting manually to unblock collection.
+
+**Lesson:** a policy assignment is not a deployed configuration. Remediation is a separate object with its own prerequisites.
+
+## 5. Guest az login blocked, 530035
+
+**Symptom:** sign-in failed with "Device state: Unregistered" when signing in to Azure CLI as a guest.
+
+**Cause:** tenant Security Defaults on, and the guest identity had no MFA registered.
+
+**Fix:** Security Defaults disabled (no CA policies exist), MFA registered to the guest identity.
+
+**Lesson:** Security Defaults blocks guests in ways that look like Conditional Access.
+
+## 6. Logs Ingestion API POST returned HTTP 000
+
+**Symptom:** curl: (6) Could not resolve host.
+
+**Cause:** the DCE hostname was mistyped - the "r" in dce-lab-rkos was dropped.
+
+**Fix:** pulled the endpoint authoritatively: az rest -m get .../dataCollectionEndpoints/dce-lab --query properties.logsIngestion.endpoint
+
+**Lesson:** never retype a generated hostname. Query the resource.
