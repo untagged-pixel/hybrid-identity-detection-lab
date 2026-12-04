@@ -59,3 +59,13 @@ Chronological, symptom -> cause -> fix. Written as it happened.
 **Fix:** pulled the endpoint authoritatively: az rest -m get .../dataCollectionEndpoints/dce-lab --query properties.logsIngestion.endpoint
 
 **Lesson:** never retype a generated hostname. Query the resource.
+
+## 7. MDE extension via CLI failed twice
+
+**Symptom:** HCRP400 - first "Protected Settings did not decoded", then "Unable to retrieve or process onboarding script". `mdatp onboarding` is also not a subcommand in build 101.26102.0001.
+
+**Cause:** the extension needs `defenderForEndpointOnboardingScript` in protected settings, which auto-provisioning supplies and the CLI does not. The portal's Linux package contains only `mdatp_onboard.json`.
+
+**Fix:** installed the mdatp package, then wrote the JSON to /etc/opt/microsoft/mdatp/mdatp_onboard.json - the path the onboarding script writes to. `mdatp health` reported licensed and healthy immediately.
+
+**Lesson:** onboarding state is the presence of that file. The script is a wrapper around it.
