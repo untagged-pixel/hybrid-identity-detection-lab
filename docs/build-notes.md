@@ -69,3 +69,31 @@ Chronological, symptom -> cause -> fix. Written as it happened.
 **Fix:** installed the mdatp package, then wrote the JSON to /etc/opt/microsoft/mdatp/mdatp_onboard.json - the path the onboarding script writes to. `mdatp health` reported licensed and healthy immediately.
 
 **Lesson:** onboarding state is the presence of that file. The script is a wrapper around it.
+
+## 8. Analytics rule query silently truncated on save
+
+**Symptom:** the rule saved and showed Enabled, but never produced an incident. The query box held only
+the first line, ending mid-string at `("Failed password","`.
+
+**Cause:** a long single-line paste into the rule editor was clipped. Nothing warned — the rule
+validated, saved, and then failed every run.
+
+**Fix:** rewrote the query in the box directly and confirmed by reading it back after saving.
+
+**Lesson:** a broken rule fails quietly. Verify by watching it produce an incident, and re-read the
+saved query rather than trusting the editor.
+
+## 9. Entity extraction returned empty strings
+
+**Symptom:** the `users` column came back as `[""]` in the alert results and no Account entity was
+mapped, while the alert fired correctly.
+
+**Cause:** the regex was anchored on `for `, but the matched messages begin `Invalid user`. `extract`
+returns an empty string rather than null, so `make_set` collected blank values and the rule looked
+like it worked.
+
+**Fix:** matched both shapes with `(?:Invalid user |for invalid user |for )`, added a source-IP
+extract, and filtered `Connection closed by invalid user` to stop double-counting.
+
+**Lesson:** verify entity mapping against real output, not the alert count. Empty strings pass
+silently all the way to the incident.
