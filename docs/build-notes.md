@@ -97,3 +97,17 @@ extract, and filtered `Connection closed by invalid user` to stop double-countin
 
 **Lesson:** verify entity mapping against real output, not the alert count. Empty strings pass
 silently all the way to the incident.
+
+## 10. Playbook comment never fires (unresolved)
+
+**Symptom:** playbook built and saved, automation rule created from the analytics rule's Automated
+response tab, playbook permissions granted on lab-rg. Six fresh attempts produced an incident, but no
+comment was posted to it.
+
+**Cause:** not established. The automation rule's existence and Enabled state were never confirmed
+after Apply, so the failure is unverified rather than explained.
+
+**Lesson:** confirm an automation rule exists and is enabled immediately after creating it, the same
+way a saved query has to be read back. A successful Apply toast is not evidence the object was created.
+
+**Status:** unresolved, deliberately not debugged further in-session.
