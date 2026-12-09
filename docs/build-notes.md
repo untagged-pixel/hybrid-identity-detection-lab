@@ -111,3 +111,14 @@ after Apply, so the failure is unverified rather than explained.
 way a saved query has to be read back. A successful Apply toast is not evidence the object was created.
 
 **Status:** unresolved, deliberately not debugged further in-session.
+
+## 11. Entra ID connector not delivering SigninLogs (unresolved)
+
+**Symptom:** Microsoft Entra ID connector connected with SigninLogs, AuditLogs and Non-Interactive
+Sign-In Log ticked, prerequisites green. `SigninLogs` resolves as a table but returns zero rows over
+24 hours and 7 days.
+
+**Cause:** not established. Entra ID P2 trial was activated during the same session, so licence
+propagation or a first-export delay is plausible; both untested.
+
+**Status:** unresolved. First task next session is `SigninLogs | take 5` again before any other work.
