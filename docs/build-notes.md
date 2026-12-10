@@ -122,3 +122,16 @@ Sign-In Log ticked, prerequisites green. `SigninLogs` resolves as a table but re
 propagation or a first-export delay is plausible; both untested.
 
 **Status:** unresolved. First task next session is `SigninLogs | take 5` again before any other work.
+
+## 12. Entra ID connector never applied (resolved)
+
+**Symptom:** after the first Apply, status stayed Disconnected, Last Log Received `--`, zero rows.
+SigninLogs resolved as a table but never populated.
+
+**Cause:** the Apply silently failed on the P1/P2 licence prompt. After the P2 trial activated,
+Apply Changes was greyed until an additional log type was ticked.
+
+**Fix:** activated the P2 trial, ticked Service Principal Sign-In Logs, applied. Status went Connected
+and SigninLogs populated within minutes.
+
+**Lesson:** a "Connected" prerequisite list is not a connection. Read the status bar.
