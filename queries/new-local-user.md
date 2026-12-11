@@ -26,3 +26,24 @@ system accounts but not installer-created ones.
 ## Status
 
 Validated against a live `useradd -m eviluser` on lab-ubuntu.
+
+## Correlated variant (preferred)
+
+Two-stage: a new account, then that account added to a privileged group within an hour. This is the
+version worth alerting on.
+
+```kusto
+let newUsers = Syslog
+| where SyslogMessage has "new user:"
+| extend newUser = extract(@"name=([^,]+)", 1, SyslogMessage)
+| project newUser, created = TimeGenerated, HostName;
+Syslog
+| where SyslogMessage has "to group"
+| where SyslogMessage has_any ("sudo", "wheel", "adm")
+| extend addedUser = extract(@"add '([^']+)' to group", 1, SyslogMessage)
+| join kind=inner newUsers on $left.addedUser == $right.newUser
+| where TimeGenerated between (created .. created + 1h)
+| project TimeGenerated, HostName, addedUser, created, SyslogMessage
+```
+
+Validated against `useradd -m eviluser` followed by `usermod -aG sudo eviluser`.
