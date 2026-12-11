@@ -25,5 +25,5 @@ SigninLogs
 
 ## Status
 
-Syntax validated. Aggregation untested - no failing sign-ins captured yet. SigninLogs ingestion
-confirmed working through the Entra ID connector.
+Validated against a live 50074 event: user, denial count, app and IP all populated. Threshold still
+untuned - 1 denial, so `> 5` has not yet been exercised.
