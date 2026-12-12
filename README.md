@@ -21,3 +21,19 @@ flowchart LR
   DCR --> LAW
   DCR2 --> LAW
   LAW --> SEN[Microsoft Sentinel]
+
+## Detections
+
+| Query | Catches | ATT&CK | Tuning |
+| --- | --- | --- | --- |
+| `queries/auth-bruteforce.md` | Repeated failed authentication against a host | T1110 | Threshold and source allowlist in file |
+| `queries/mfa-fatigue.md` | Burst of MFA prompts against one identity | T1621 | Separates decline from approve-then-use |
+| `queries/new-local-user.md` | Local account creation on the Linux host | T1136.001 | Expected service accounts excluded |
+
+## Build log and findings
+
+The lab is documented as it was built, including what broke.
+
+- `docs/build-notes.md` - connector apply failure and the resolution
+- `docs/incident-eicar.md` - EICAR alert timeline, detection through triage
+- `docs/remediation-ssh-ciphers.md` - SSH cipher remediation, with the shadow-read false positives it produced
