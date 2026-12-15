@@ -135,3 +135,17 @@ Apply Changes was greyed until an additional log type was ticked.
 and SigninLogs populated within minutes.
 
 **Lesson:** a "Connected" prerequisite list is not a connection. Read the status bar.
+
+## 13. Playbook trigger fires but creates no run (unresolved)
+
+**Symptom:** automation rule exists, Enabled, correct condition and action. Playbook Enabled, 1 trigger,
+1 action. The Sentinel trigger reports "Successfully ran the trigger", but run history shows zero runs
+and 0 successful / 0 failed over 24 hours.
+
+**Cause:** not established. Rule and playbook both verified present, so the break is between trigger
+invocation and workflow instantiation.
+
+**Lesson:** "did the object get created" and "does it execute" are separate checks. The first is
+answered; the second is not.
+
+**Status:** unresolved, deliberately bounded to one lookup.
