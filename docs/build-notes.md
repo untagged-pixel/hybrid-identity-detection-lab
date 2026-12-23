@@ -160,3 +160,18 @@ the graph tab shows the same prompt. Three attempts, five-minute wait on the las
 provisioning step never fires.
 
 **Status:** unresolved, parked. Milestone 5's graph item is blocked on it.
+
+## 15. Playbook configured correctly but never executes (parked)
+
+**Ruled out, in order:** automation rule disabled, playbook unselected from the action, connection
+unauthorised, missing Sentinel Automation permission. All four verified good - the rule is Enabled with
+playbook-comment selected, the azuresentinel connection is Connected, and Azure Security Insights holds
+Sentinel Automation Contributor on lab-rg.
+
+**Symptom:** trigger reports success, run history stays at zero. No run, no error.
+
+**Status:** parked. Config is correct and evidenced; execution is not. A stale webhook callback is the
+untested hypothesis. Not chased further because the exam tests configuration, not Microsoft's plumbing.
+
+**Why it stays in the repo:** a homebrew tenant not executing something is a finding worth recording,
+not a thing to hide.
