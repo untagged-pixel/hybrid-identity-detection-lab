@@ -149,3 +149,14 @@ invocation and workflow instantiation.
 answered; the second is not.
 
 **Status:** unresolved, deliberately bounded to one lookup.
+
+## 14. Sentinel Graph onboarding never completes (unresolved)
+
+**Symptom:** Advanced hunting -> New graph -> "Onboard to Sentinel Graph". "Onboard now" redirects to
+Settings > Sentinel > SIEM workspaces, where lab-law already shows Connected and Primary. Returning to
+the graph tab shows the same prompt. Three attempts, five-minute wait on the last.
+
+**Cause:** not established. The workspace is connected, so the redirect target is satisfied but the
+provisioning step never fires.
+
+**Status:** unresolved, parked. Milestone 5's graph item is blocked on it.
