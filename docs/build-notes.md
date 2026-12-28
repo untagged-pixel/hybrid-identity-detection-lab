@@ -175,3 +175,16 @@ untested hypothesis. Not chased further because the exam tests configuration, no
 
 **Why it stays in the repo:** a homebrew tenant not executing something is a finding worth recording,
 not a thing to hide.
+
+## 13 - RESOLVED
+
+Not a defect. Case 7 was created and the playbook commented 4 minutes later. The original conclusion was
+drawn on too short a window: Sentinel incident creation and automation both lag well past the rule's
+run interval. "No run recorded" meant "not yet", not "never".
+
+**Lesson:** latency in this product is long enough to look like failure. Check twice before concluding.
+
+## 15 - RESOLVED
+
+Same cause as 13. The playbook executes; the comment landed on Case 7. Rule, playbook, connection and
+permission were all correct throughout.
