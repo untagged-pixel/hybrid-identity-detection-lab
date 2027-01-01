@@ -4,6 +4,8 @@
 **Severity:** Informational · **Source:** Antivirus (MDE) · **Device:** lab-ubuntu
 **Evidence:** [alert timeline](../evidence/alert-eicar-timeline.md)
 
+**Telemetry source:** the Defender for Endpoint agent on lab-ubuntu. The Syslog DCR collects auth, authpriv and daemon only, so it never sees file writes — nothing in the syslog path would have caught this.
+
 ## Triage
 
 Opened the device timeline. Parent chain read bottom-up: `sshd` (9274) → `bash` (9275) → `bash`
